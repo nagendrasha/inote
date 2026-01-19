@@ -2,14 +2,20 @@ import React, { useContext } from "react";
 import NotesContext from "../../context/NotesContext.jsx";
 
 const Inote = () => {
-  const { text, setText, handleNoteSave } = useContext(NotesContext);
+  const { title, setTitle,content,setContent,handleNoteSave } = useContext(NotesContext);
 
   return (
-    <div className="bg-amber-400 rounded-lg p-4 m-4">
+    <div className="bg-gray-400 rounded-lg p-4 m-4">
+      <input type="text" className="bg-white p-2 w-full rounded-lg mb-2"
+        placeholder="Title"
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+      />
       <textarea
-        className="bg-white p-2 w-full"
-        value={text}
-        onChange={(e) => setText(e.target.value)}
+        className="bg-white p-2 w-full rounded-lg"
+        value={content}
+        placeholder="Description"
+        onChange={(e) => setContent(e.target.value)}
       ></textarea>
 
       <button
